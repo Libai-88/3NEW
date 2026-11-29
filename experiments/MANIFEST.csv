@@ -1,0 +1,44 @@
+experiment,verdict,changed_baseline,key_evidence,what_it_shows
+AUDIT_2026-11-25,✅ 审计通过,不适用,EXPERIMENT_AUDIT.md,审计清单与逐项证据
+AUDIT_2026-11-25,✅ 审计通过,不适用,CLAIMS_FROM_RESULTS.md,审计结论
+AUDIT_2026-11-25,✅ 审计通过,不适用,results/audit_checks.json,机器可读的检查结果
+P10_ftir_v3,❌ 未采纳,不变（v2-fix 183 维）,results/p10c_bench_delta_vs_fix.csv,增量基准：FTIR8 相对 v2-fix 的逐目标 Δ
+P10_ftir_v3,❌ 未采纳,不变（v2-fix 183 维）,results/ftir_linear_redundancy_v3.csv,谱带分数被 base 线性重建的 R²（本实验最重要的负证据）
+P10_ftir_v3,❌ 未采纳,不变（v2-fix 183 维）,data/spectra/,10 条纯原料谱原始 CSV（P23 复用）
+P10_ftir_v3,❌ 未采纳,不变（v2-fix 183 维）,data/ftir_material_features_v3.csv,10 条原料谱的带面积/峰位/总谱深
+P11_feature_search,❌ 未采纳,不变（v2-fix 183 维）,data/formula_library.csv,219 个候选公式的定义
+P11_feature_search,❌ 未采纳,不变（v2-fix 183 维）,data/feature_matrix_p11_c5.csv,5 维诊断面板（不入主模型）
+P11_feature_search,❌ 未采纳,不变（v2-fix 183 维）,logs/p11_search_top5.log,嵌套搜索的 top5 选择过程
+P12_optimization,✅ 采纳,决策层配置（T 后由 P14 改为 C=2）,results/p12a_cost_anchor_summary.csv,MEK cost-anchor 偏置（采纳）
+P12_optimization,✅ 采纳,决策层配置（T 后由 P14 改为 C=2）,results/p12b_ensemble_summary.csv,模型集成对照
+P12_optimization,✅ 采纳,决策层配置（T 后由 P14 改为 C=2）,results/p12c_prune_summary.csv,相关性剪枝 183→113/99，T 掉 0.058（反例）
+P12_optimization,✅ 采纳,决策层配置（T 后由 P14 改为 C=2）,results/P12_优化结论.md,最终结论与三目标对照表
+P13_feature_opt,⚠️ 仅初筛，已被 P14 修订,否,results/p13_final_summary.csv,初筛三目标最终表（历史值，勿引用）
+P13_feature_opt,⚠️ 仅初筛，已被 P14 修订,否,data/feature_matrix_p13_t_ftir8.csv,345×192 的 T 特征矩阵——P19–P23 一直沿用这张表作为基座
+P14_evidence_chain,✅ 当前 T 主基线,**是**（190 维 + nested C）,results/p14_final_summary.csv,三目标最终表（引用这一张）
+P14_evidence_chain,✅ 当前 T 主基线,**是**（190 维 + nested C）,results/p14_t7_nested_summary.csv,base183 vs FTIR7 的 nested 对照
+P14_evidence_chain,✅ 当前 T 主基线,**是**（190 维 + nested C）,results/p14_t_drop_one_summary.csv,逐特征剔除
+P14_evidence_chain,✅ 当前 T 主基线,**是**（190 维 + nested C）,results/p14_t_bootstrap_summary.csv,bootstrap 置信区间
+P14_evidence_chain,✅ 当前 T 主基线,**是**（190 维 + nested C）,REMOTE_DATA.md,远程缺失数据的 SHA256 与补齐路径
+P15_feature_robustness,⚠️ 有信息但未采纳,否,results/p15b_full_summary.csv,嵌套选择的 10-seed 汇总
+P15_feature_robustness,⚠️ 有信息但未采纳,否,results/p15b_full_candidate_frequency.csv,各候选子集被选中的频次（14% 的出处）
+P16_ftir_block_weight,⚠️ C1 PASS / C2 FAIL,否,results/p16_full_summary.csv,五臂汇总（base183 / core4_w / ftir8_w / full8 / placebo8）
+P16_ftir_block_weight,⚠️ C1 PASS / C2 FAIL,否,results/p16_full_weight_frequency.csv,块权重的折内分布
+P17_decision_metrics,❌ 证伪,否,results/p17_claim_check_full.json,两种策略的完整 gate 判定
+P17_decision_metrics,❌ 证伪,否,results/P17_实验报告.md,中文报告与失败解释
+P18_nested_decision_policy,❌ 证伪,否,results/p18_claim_check_full.json,嵌套策略的 gate 判定与 seed gate 计数
+P18_nested_decision_policy,❌ 证伪,否,results/p18_calibration_full.csv,温度校准曲线
+P19_data_layer,❌ 证伪,否,results/p19_claim_check_full.json,C1/C2 全部臂的判定
+P19_data_layer,❌ 证伪,否,results/P19_LITERATURE_NOTES.md,文献检索与增强方法取舍
+P20_aux_target_transfer,❌ 证伪,否,results/p20_claim_check_full.json,C1–C4 的完整判定与 specificity 对照
+P21_role_feature_prior,❌ 证伪,否,results/P21_CLAIMS_FROM_RESULTS.md,claim 判定与结论
+P21_role_feature_prior,❌ 证伪,否,results/p21_full_summary.csv,各臂 10-seed 汇总
+P21_role_feature_prior,❌ 证伪,否,results/p21_map_audit.json,角色映射审计（原料 → 角色的对应是否可信）
+P22_cure_state,❌ 证伪,否,results/P22_实验报告.md,中文报告与失败解释
+P22_cure_state,❌ 证伪,否,results/P22_CLAIMS_FROM_RESULTS.md,claim 判定（`claim_supported=false`）
+P22_cure_state,❌ 证伪,否,results/p22_main_summary.csv,六臂 20-seed 汇总
+P22_cure_state,❌ 证伪,否,results/p22_claim_check.json,机器 gate
+P23_peak_deconv,❌ B0 即证伪（正式实验未跑）,否,results/P23_B0_FEASIBILITY.md,B0 侦察报告：五条先决事实 + 全部数字
+P23_peak_deconv,❌ B0 即证伪（正式实验未跑）,否,results/p23_band_verdict.csv,19 个候选谱带的三重门判定
+P23_peak_deconv,❌ B0 即证伪（正式实验未跑）,否,results/p23_feature_redundancy.csv,14 个峰特征被 base 重建的 R²
+P23_peak_deconv,❌ B0 即证伪（正式实验未跑）,否,scripts/p23_deconv.py,分峰与冗余界可复现脚本（三模式）
