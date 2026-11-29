@@ -1,0 +1,15 @@
+feature,r2_from_base,n_usable,n_unique,closest_old_ftir,spearman
+pkr_bend_ch2,0.98978,345,345,ftir_meoh_phen,0.6081
+pkr_co1140_coc,0.9907,345,329,ftir_meoh_phen,-0.5891
+pkr_ch2_ch3,0.99262,345,345,ftir_meoh_phen,-0.9108
+pkr_coc_oh,0.99915,345,345,ftir_arsub_all,0.8852
+pk_CO_acid,0.99936,345,345,ftir_oh_epox,-0.7363
+pkr_ohfree_ohhb,0.99945,345,345,ftir_arsub_all,0.9117
+pk_CO_1140,0.99953,345,329,ftir_meoh_phen,-0.6461
+pk_CH2_s,0.99953,345,345,ftir_meoh_phen,-0.6407
+pk_CH2_bend,0.99963,345,345,ftir_arsub_all,0.809
+pk_COC_1045,0.9997,345,345,ftir_arsub_all,0.8929
+pk_OH_free,0.99971,345,345,ftir_arsub_all,0.8956
+pk_CH3_as,0.9998,345,345,ftir_meoh_phen,0.8242
+pk_OH_HB,0.9998,345,345,ftir_coc_all,0.7796
+pk_CH2_as,0.99981,345,345,ftir_coc_all,0.8327

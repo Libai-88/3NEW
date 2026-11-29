@@ -1,0 +1,22 @@
+peak,region,tier,assignment,max_abs_corr,median_frac_rel_ci,contrast_margin,contrast_pass,verdict
+CH2_bend,BEND,A,CH2 剪式弯曲,0.0,0.599,,1,RESOLVED
+CH2_as,CH,A,脂肪族 CH2 反对称伸缩,0.275,0.479,,1,RESOLVED
+CH2_s,CH,A,脂肪族 CH2 对称伸缩,0.275,0.555,,1,RESOLVED
+CH3_as,CH,B,CH3 反对称伸缩,0.271,0.187,,1,RESOLVED
+COC_1045,COC,B,醚键 C–O–C 伸缩,0.345,0.47,,1,RESOLVED
+OH_HB,OH,A,氢键缔合 O–H（酚羟基/环氧羟基）,0.046,0.105,,1,RESOLVED
+OH_free,OH,B,游离 O–H,0.046,0.367,,1,RESOLVED
+CO_acid,CO,B,羧酸/酮羰基 C=O,0.186,0.822,,1,WEAK
+CO_1140,COC,B,C–O 骨架（1120/1160 合并）,0.345,0.973,,1,WEAK
+Ar_1600,AR,A,芳环 C=C 骨架 1600（1595/1610 合并）,0.0,1.356,0.0,0,DROP
+Ar_1510,AR2,A,芳环 C=C 骨架 1510（酚醛特征）,0.0,0.353,-5.2e-05,0,DROP
+ArOC_1225,ARO,B,芳醚 Ar–O–C 伸缩,0.305,0.576,-6.3e-05,0,DROP
+SiCH3_1260,ARO,A,Si–CH3 对称变形（硅氧烷特征）,0.305,1.136,-8.9e-05,0,DROP
+Ar_760,ARSUB,B,单取代苯 C–H 面外弯曲,0.188,0.995,0.0,0,DROP
+Ar_830,ARSUB,A,对位取代苯 C–H 面外弯曲,0.216,0.883,-1.8e-05,0,DROP
+CO_ester,CO,A,酯羰基 C=O,0.186,1.683,,1,DROP
+MeOH_1012,COC,B,羟甲基 CH2OH 的 C–O（甲阶酚醛）,0.315,0.489,-0.000251,0,DROP
+SiOSi_1085,COC,A,Si–O–Si 反对称伸缩（硅氧烷）,0.39,0.396,-0.000933,0,DROP
+Epox_915,EPOX,A,环氧基对称环伸缩 915,0.0,2.518,3.2e-05,1,DROP
+NUIS_700,ARSUB,N,未归属（拟合吸收，不作特征）,0.216,1.317,,1,NUISANCE
+NUIS_970,COC,N,未归属（拟合吸收，不作特征）,0.39,0.474,,1,NUISANCE
