@@ -6,6 +6,23 @@
 
 > **`experiment/p14-best` 远程归档边界**：该分支完整保存 P14（P10–P14 中当前最优）的代码、证据汇总表、最终表、模型配置、数据审计与特征名；P10/P11/P12 完整目录、P13 大矩阵和 P14 日志留在本地完整归档。远程分支可复现 P14 的代码与证据链，运行前需按 `experiments/P14_evidence_chain/REMOTE_DATA.md` 补齐两个特征矩阵。
 
+## 实验战绩（P10–P23，一眼看完）
+
+14 轮专题实验：**2 轮采纳、3 轮部分有效、9 轮证伪**。判定口径全部预注册、事后不调门槛。完整判定表与失败模式归纳见 **[`experiments/README.md`](experiments/README.md)**，逐轮状态卡汇总见 **[`experiments/STATUS.md`](experiments/STATUS.md)**。
+
+| 赛道 | 轮次 | 判定 | 关键数字 |
+|---|---|---|---|
+| **决策层** | P12 | ✅ 唯一一次三目标全通过 | 三目标 QWK 均值 0.5327 → **0.5485**（T +0.0093 / MEK +0.0130 / 水煮 +0.0251） |
+| **特征层** | P10、P11、P13–P18 | ⚠️ 只有 P14 站住 | T **0.5707 ± 0.0252**（190 维 + nested C）；P10 FTIR8 差 0.0017 到门槛，P15–P18 全部未过 |
+| **表征层** | P19–P23 | ❌ 六轮连负 | 最佳 ΔQWK **+0.0098**（门槛 +0.020）；P22 +0.009007（门槛 +0.010）；P23 分峰 0/14 特征能逃出 base 重建 |
+
+**当前 T 主基线（两条，别混）**：
+
+- **证据最强**：P14 的 190 维（183 + FTIR7，去 `ftir_epox_epox`）+ nested C，10 seeds，QWK **0.5707 ± 0.0252**
+- **冻结可部署参照**：191 维 `full8_base`（183 + FTIR8）+ ordinal cumulative logistic `C=2.0`，20 seeds，QWK **0.57018 ± 0.02452**
+
+一句话总结：**P14 之后没有任何一轮把主基线推上去。** 继续在现有 183 + 8 维上手工造特征的收益已经耗尽，下一步要么换测量（固化膜实测 FTIR / DSC），要么换目标口径。
+
 ## 当前数据快照
 
 以 `合并版数据集.xlsx` 为准（10 个工作表）：
@@ -45,7 +62,9 @@
 ├── data/
 │   └── merged_data.pkl                 # 中间产物：456 样本配方 + 描述符
 ├── experiments/                        # P10 以后专题实验，一批一目录；P14 190 为特征层参考，P17 为决策层
-│   ├── README.md                       # 实验索引、目录约定、复现入口
+│   ├── README.md                       # 战绩总表：判定、三条赛道、主基线演化、六类失败模式
+│   ├── STATUS.md                       # 15 张状态卡汇总（与各目录 README 顶部批注同源）
+│   ├── MANIFEST.csv                    # 机器可读证据索引（判定 / 证据路径 / 说明）
 │   ├── P10_ftir_v3/                    # 原料 FTIR 特征与基准
 │   ├── P11_feature_search/             # 219 公式搜索
 │   ├── P12_optimization/               # 模型/决策层优化
@@ -54,7 +73,14 @@
 │   ├── P15_feature_robustness/          # FTIR 特征稳健性：残差化试点 + 嵌套子集选择
 │   ├── P16_ftir_block_weight/           # FTIR 块权重 + row-shuffled placebo
 │   ├── P17_decision_metrics/            # T 弯决策指标：风险闸门 + 选择性预测
-│   └── P18_nested_decision_policy/       # T 弯嵌套阈值 + 温度校准 + 成本敏感性
+│   ├── P18_nested_decision_policy/       # T 弯嵌套阈值 + 温度校准 + 成本敏感性
+│   ├── P19_data_layer/                   # 数据层审计 + 训练折内增强
+│   ├── P20_aux_target_transfer/          # 跨目标辅助表征（MEK/水煮 → T 弯）
+│   ├── P21_role_feature_prior/           # 角色关键性先验（负）
+│   ├── P22_cure_state/                   # 固化状态表征（负）
+│   ├── P23_peak_deconv/                  # 红外分峰拟合 + 官能团归属（负，B0 即证伪）
+│   └── AUDIT_2026-11-25/                 # P0–P14 系统审计（27/27 通过）
+├── refine-logs/                          # 预注册计划与 tracker（P14 起逐轮）
 ├── tooling/                            # 依赖锁 + 统一启动器，不放进实验目录
 ├── TDS-SDS/                            # 供应商 TDS/SDS 档案 291 份（描述符实测出处）
 ├── core/                               # 无 GUI 的数据/建模核心
@@ -175,7 +201,7 @@ print(X.shape)  # (456, 313)
 
 ### P0.5 无烘烤工艺特征基线（2026-11-23）
 
-针对烘烤条件 provenance 不确定的问题，`scripts/p05_no_process_baseline.py` 在 P0 协议上彻底移除工艺信息：删除 `烘烤温度`、`烘烤时间`，以及 6 个依赖烘烤时间的机理特征 `t_eff_min`、`ne_effective`、`cure_drive`、`cure_margin`、`cure_margin_eff`、`cure_margin_neg`。电流从 313 维降到 305 维，clean 从 269 维降到 262 维；其余特征、目标、配方分组和模型参数不变。
+针对烘烤条件 provenance 不确定的问题，`scripts/p05_no_process_baseline.py` 在 P0 协议上彻底移除工艺信息：删除 `烘烤温度`、`烘烤时间`，以及 6 个依赖烘烤时间的机理特征 `t_eff_min`、`ne_effective`、`cure_drive`、`cure_margin`、`cure_margin_eff`、`cure_margin_neg`。current 从 313 维降到 305 维，clean 从 269 维降到 262 维；其余特征、目标、配方分组和模型参数不变。
 
 结论是 **去工艺后模型仍可用，但没有变好**：T 弯环氧酚醛 GroupKFold R² 从 0.1293 降到 0.1001（MAE 2.1862→2.2332）；平衡 SGKF 从 0.3656 到 0.3607；10 次 80/20 重复划分从 −0.0133±0.5168 到 −0.0671±0.5502。水煮 W4 的 acc/AUC 从 0.7401/0.8153 到 0.7365/0.8018，MEK 边界 acc/AUC 从 0.9034/0.9157 到 0.8977/0.9139；MEK 未截尾回归 R² 从 0.2645 到 0.2090。工艺特征不是当前性能的主要来源，但也说明当前配方特征本身不足以把 T 弯和 MEK 未截尾回归做稳。
 
@@ -212,17 +238,9 @@ print(X.shape)  # (456, 313)
 | U | TDS/SDS 实测层增益 | `mvp88_tds_uplift.py`、`tds_coverage_audit.py` | 用量加权实测+族推 99.6%，域内 R² 中性偏平 |
 | V | 达标分类验证 | `mvp90_qualify_classification.py` | 回归转阈值四任务全胜；LSO 从不可用转为 AUC 0.72~0.88 |
 | E/S/A | 数据困境专项 | `data_dilemma/scripts/` | 外部数据 OOD 不兼容；伪标签回放有效；瓶颈在测量噪声 |
-| P10 | 原料 FTIR v3 | `experiments/P10_ftir_v3/` | FTIR8 T +0.0283，未过预注册 +0.03；主基准维持 v2-fix |
-| P11 | 语义池 + 219 公式搜索 | `experiments/P11_feature_search/` | 无公式组块过门槛；P11-C5 仅诊断，不入模 |
-| P12 | 模型/决策层优化 | `experiments/P12_optimization/` | 三目标平均 QWK 0.5327→0.5485；未改特征层 |
-| P13 | 特征层优化（初筛） | `experiments/P13_feature_opt/` | 增广/全谱/样条多退化；FTIR8 3-seed 初筛 +0.0349 |
-| **P14** | **T 190 维证据链（固定集条件最优）** | `experiments/P14_evidence_chain/` | **10 seeds nested QWK 0.5707，+0.0256（p=0.0046）；三目标平均 0.5609** |
-| **P15** | **FTIR 特征稳健性** | `experiments/P15_feature_robustness/` | **嵌套子集+C 选择 QWK 0.5717±0.0231；P14 190 fixed 高 0.0080（p=0.090，3/10 seeds 正）；子集选择分散，190 仅 14%，不能称稳定最优** |
-| **P16** | **FTIR 块权重 + 安慰剂对照** | `experiments/P16_ftir_block_weight/` | **C1 PASS：FTIR8 有真实样品信号（full8−placebo +0.0357，Holm p=0.0072）；C2 FAIL：整块权重不能替代子集选择（ftir8_w−full8 −0.0092，p=0.1035）；core4_w 0.5715 仅探索性** |
-| **P17** | **T 弯决策指标转型** | `experiments/P17_decision_metrics/` | **决策指标可行但无免费提升：three_way false release 21.41%→3.66%，但 cost −0.0372、C1 FAIL；selective coverage 81.16%、QWK 0.6297，但全体 high recall −7.89 pp、C2 FAIL** |
-| **P18** | **T 弯嵌套决策策略** | `experiments/P18_nested_decision_policy/` | **C1 FAIL（均值 FR 4.65% 但 seed gate 3/10）、C2 FAIL（FR 相对 −22.52%、high recall −5.21 pp）；39/50 折无可行阈值；结论：当前 301 条下无稳定可部署策略** |
+| P10–P23 | 14 轮专题实验（FTIR / 决策 / 表征） | `experiments/` | **2 采纳 / 3 部分 / 9 证伪**；逐轮判定、关键数字、失败模式见 [`experiments/README.md`](experiments/README.md) |
 
-每个实验目录固定包含 `README.md`、`scripts/`、`data/`、`results/`、`logs/`；共享依赖只在 `tooling/`，不复制进实验目录。P14 的固定 190 维方案与证据链见 [`experiments/P14_evidence_chain/README.md`](experiments/P14_evidence_chain/README.md)；P15 的稳健性结论见 [`experiments/P15_feature_robustness/results/P15_实验报告.md`](experiments/P15_feature_robustness/results/P15_实验报告.md)；P16 的安慰剂/权重结论见 [`experiments/P16_ftir_block_weight/results/P16_实验报告.md`](experiments/P16_ftir_block_weight/results/P16_实验报告.md)；P17 的决策指标结论见 [`experiments/P17_decision_metrics/results/P17_实验报告.md`](experiments/P17_decision_metrics/results/P17_实验报告.md)；远程归档边界见 [`experiments/P15_P16_REMOTE_ARCHIVE.md`](experiments/P15_P16_REMOTE_ARCHIVE.md)。
+每个实验目录固定包含 `README.md`、`scripts/`、`data/`、`results/`、`logs/`；每份 `README.md` 顶部都有统一批注块（判定 / 一句话 / 关键数字 / 是否改变主基线 / 远程状态 / 关键证据），共享依赖只在 `tooling/`，不复制进实验目录。
 
 每个脚本都固定随机种子；大多数实验支持 `--s1/--s2/--seeds/--arms` 等参数，具体以 `--help` 为准。P0~P9 的结果 JSON 在 `scripts/*_result.json`，P10 以后在 `experiments/<批次>/results/`。
 
